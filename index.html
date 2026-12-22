@@ -899,11 +899,102 @@
   }
 
   @media (max-width: 960px) {
-    .layout { grid-template-columns: 1fr; padding: 18px 14px 64px; }
-    .sidebar { position: static; max-height: none; }
-    .player-inner { padding: 10px 14px; }
-    .site-header { padding: 16px 14px 0; }
+    html, body { max-width: 100%; overflow-x: clip; }
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 56px; gap: 14px; }
+    .layout > *, .chapter-card, .sidebar, .brand, .brand > div, .player-track { min-width: 0; max-width: 100%; }
+    .sidebar { position: static; max-height: none; padding: 12px 14px; }
+    .sidebar-title {
+      margin: 0;
+      padding: 0;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sidebar-title::after {
+      content: '▾';
+      font-size: 13px;
+      transition: transform .18s;
+    }
+    .sidebar.toc-open .sidebar-title {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar.toc-open .sidebar-title::after { transform: rotate(180deg); }
+    .sidebar:not(.toc-open) .toc-list,
+    .sidebar:not(.toc-open) .stats-box { display: none; }
+    .player-inner { padding: 8px 12px; gap: 8px; }
+    .site-header { padding: 12px 12px 0; }
+    .header-top { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 10px; }
+    .brand { align-items: center; gap: 10px; }
+    .brand-mark { width: 38px; height: 38px; font-size: 20px; border-radius: 10px; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; line-height: 1.2; }
+    .brand p { font-size: 12px; line-height: 1.35; }
+    .header-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-wrap { flex: 1 1 100%; width: 100%; min-width: 0; }
+    .search-input { width: 100%; min-width: 0; font-size: 14px; }
+    .header-actions .icon-btn { flex: 1 1 auto; justify-content: center; padding: 7px 10px; font-size: 12.5px; }
+    .tabs-bar {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      gap: 4px;
+      padding-bottom: 2px;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 8px 10px; font-size: 12.5px; gap: 5px; flex-shrink: 0; }
+    .tab-btn-summary { margin-left: 2px; }
   }
+
+  @media (max-width: 680px) {
+    .player-inner {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      grid-template-areas:
+        "play back fwd meta"
+        "slider slider slider slider"
+        "controls controls controls controls";
+      align-items: center;
+      gap: 6px 8px;
+      padding: 8px 12px;
+    }
+    .play-btn { grid-area: play; width: 36px; height: 36px; font-size: 14px; }
+    #backBtn { grid-area: back; padding: 5px 7px; font-size: 12px; }
+    #fwdBtn { grid-area: fwd; padding: 5px 7px; font-size: 12px; }
+    .player-track { display: contents; }
+    .player-meta { grid-area: meta; min-width: 0; gap: 6px; font-size: 11.5px; }
+    .player-now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    #playerTime { flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .seek-slider { grid-area: slider; width: 100%; margin: 2px 0; }
+    .speed-group { grid-area: controls; justify-self: start; }
+    .speed-btn { padding: 4px 7px; font-size: 11.5px; }
+    #autoScrollBtn, #downloadAudio { display: none; }
+    .chapter-card { padding: 20px 16px; border-radius: 14px; }
+    .ch-title { font-size: 23px; line-height: 1.28; }
+    .ch-overview, .ch-summary-box, .summary-card { padding: 14px 15px; }
+    .section-heading-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .section-heading { font-size: 18px; }
+    .read-para { padding: 10px 12px; font-size: 15px; }
+    .summary-card-head { flex-direction: column; gap: 8px; }
+    .summary-go-btn { align-self: flex-start; }
+    .summary-card-title { font-size: 16.5px; }
+    .table-wrap { max-width: 100%; }
+    .table-scroll { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 10px; }
+    .ch-nav-footer { flex-direction: column; }
+    .ch-nav-footer .btn { width: 100%; justify-content: center; }
+    .search-results { padding: 0 12px; }
+    .fc-card { padding: 20px 16px; min-height: 130px; }
+    .extras-heading { font-size: 19px; margin-top: 32px; }
+    .quiz-summary { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
+  /* Keep page strictly overflow-free across all screens */
+  html, body { max-width: 100%; overflow-x: clip; }
+  .chapter-card, .sidebar, .table-wrap, .table-scroll { min-width: 0; max-width: 100%; }
 
   @media print {
     .site-header .header-actions, .tabs-bar, .player-bar, .sidebar, .para-play-hint, .fc-wrap, .quiz-list, .quiz-summary, .ch-nav-footer, .search-results, #fc-heading, #quiz-heading, .extras-print-hide { display: none !important; }
@@ -931,7 +1022,7 @@
       <div class="header-actions">
         <div class="search-wrap">
           <span class="search-icon">🔍</span>
-          <input id="searchInput" class="search-input" type="search" placeholder="ძებნა სამივე თავში..." aria-label="ძებნა კონსპექტში">
+          <input id="searchInput" class="search-input" type="search" placeholder="ძებნა ყველა თავში..." aria-label="ძებნა კონსპექტში">
         </div>
         <button id="themeBtn" class="icon-btn" type="button" title="თემის შეცვლა">🌙 მუქი</button>
         <button id="printBtn" class="icon-btn" type="button" title="PDF-ად დაბეჭდვა">🖨️ PDF / ბეჭდვა</button>
@@ -998,6 +1089,13 @@
   let quizAnswers = JSON.parse(localStorage.getItem('ke_quiz_ans') || '{}');
 
   const tabsBar = document.getElementById('tabsBar');
+  const sidebarEl = document.querySelector('.sidebar');
+  const sidebarTitleEl = document.querySelector('.sidebar-title');
+  if (sidebarTitleEl && sidebarEl) {
+    sidebarTitleEl.addEventListener('click', () => {
+      if (window.innerWidth <= 960) sidebarEl.classList.toggle('toc-open');
+    });
+  }
   const tocList = document.getElementById('tocList');
   const statsBox = document.getElementById('statsBox');
   const contentArea = document.getElementById('contentArea');
@@ -1075,6 +1173,11 @@
     sBtn.title = 'კურსის სრული შეჯამება — ყველა თავის მთავარი დეტალები';
     sBtn.addEventListener('click', () => switchChapter(SUMMARY_ID));
     tabsBar.appendChild(sBtn);
+    // Keep active tab neatly scrolled into view on mobile/narrow screens
+    requestAnimationFrame(() => {
+      const act = tabsBar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
   }
 
   function renderSummaryPage() {
@@ -1447,6 +1550,7 @@
     localStorage.setItem('ke_ch', id);
     renderTabs();
     renderChapter();
+    if (sidebarEl && window.innerWidth <= 960) sidebarEl.classList.remove('toc-open');
   }
 
   // Audio Read-Along sync
