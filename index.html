@@ -212,6 +212,74 @@
     background: var(--accent);
     color: var(--accent-text);
   }
+  .tab-btn-summary {
+    border: 1px dashed var(--accent-border);
+    margin-left: 6px;
+    color: var(--accent);
+  }
+  .tab-btn-summary .tab-num {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ch-summary-box {
+    margin: 22px 0 8px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+  }
+  .ch-summary-box ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+  .ch-summary-box li {
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .summary-card {
+    margin: 0 0 20px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    scroll-margin-top: 96px;
+  }
+  .summary-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .summary-card-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .summary-card-src {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+  .summary-card ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .summary-card li {
+    margin-bottom: 6px;
+    font-size: 14.5px;
+    line-height: 1.58;
+  }
+  .summary-go-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
 
   /* Sticky Audio Player */
   .player-bar {
@@ -898,13 +966,16 @@
 
 <script src="data/chapters.js"></script>
 <script src="data/timings.js"></script>
+<script src="data/summary.js"></script>
 <script>
 (function () {
   const chapters = window.STUDY_DATA || [];
   const allTimings = window.AUDIO_TIMINGS || {};
+  const studySummary = window.STUDY_SUMMARY || { chapters: [], timeline: [] };
+  const SUMMARY_ID = 'summary';
 
   let currentId = localStorage.getItem('ke_ch') || (chapters[0] && chapters[0].id);
-  if (!chapters.some(c => c.id === currentId)) currentId = chapters[0]?.id;
+  if (currentId !== SUMMARY_ID && !chapters.some(c => c.id === currentId)) currentId = chapters[0]?.id;
 
   let autoScroll = true;
   let activeBlockId = null;
@@ -983,9 +1054,97 @@
       btn.addEventListener('click', () => switchChapter(ch.id));
       tabsBar.appendChild(btn);
     });
+    // Master Summary Tab
+    const sBtn = document.createElement('button');
+    sBtn.type = 'button';
+    sBtn.className = 'tab-btn tab-btn-summary' + (currentId === SUMMARY_ID ? ' active' : '');
+    sBtn.innerHTML = `<span class="tab-num">★</span><span>შეჯამება</span>`;
+    sBtn.title = 'კურსის სრული შეჯამება — ყველა თავის მთავარი დეტალები';
+    sBtn.addEventListener('click', () => switchChapter(SUMMARY_ID));
+    tabsBar.appendChild(sBtn);
+  }
+
+  function renderSummaryPage() {
+    const playerBar = document.querySelector('.player-bar');
+    if (playerBar) playerBar.hidden = true;
+    audioEl.pause();
+    activeBlockId = null;
+    activeSentenceIdx = -1;
+
+    tocList.innerHTML = '';
+    studySummary.chapters.forEach(sc => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="toc-link" href="#sum-${sc.id}"><strong>${escapeHtml(sc.number)}.</strong> ${escapeHtml(SHORT_TITLES[sc.id] || sc.title)}</a>`;
+      tocList.appendChild(li);
+    });
+    const div = document.createElement('li');
+    div.className = 'toc-divider';
+    tocList.appendChild(div);
+    const tlLi = document.createElement('li');
+    tlLi.innerHTML = `<a class="toc-link" href="#sum-timeline">📅 მთავარი თარიღები</a>`;
+    tocList.appendChild(tlLi);
+
+    const totalParas = chapters.reduce((s, c) => s + c.sections.reduce((a, x) => a + x.blocks.length, 0), 0);
+    const totalFc = chapters.reduce((s, c) => s + c.flashcards.length, 0);
+    const totalQuiz = chapters.reduce((s, c) => s + c.quiz.length, 0);
+    statsBox.innerHTML = `
+      <div><strong>მოცულობა:</strong> ${chapters.length} თავი · ${totalParas} აბზაცი</div>
+      <div><strong>გამეორება:</strong> ${totalFc} ბარათი · ${totalQuiz} ტესტი</div>
+      <div><strong>თარიღები:</strong> ${studySummary.timeline.length} საკვანძო თარიღი</div>
+    `;
+
+    const parts = [];
+    parts.push(`
+      <header class="ch-header">
+        <div class="ch-kicker">სწრაფი საგამოცდო გამეორება · I–VI, IX–XII</div>
+        <h2 class="ch-title">★ ${escapeHtml(studySummary.title || 'კურსის სრული შეჯამება')}</h2>
+        <p class="ch-sub">${escapeHtml(studySummary.subtitle || '')}</p>
+        <div class="ch-overview">${escapeHtml(studySummary.overview || '')}</div>
+      </header>
+    `);
+
+    studySummary.chapters.forEach(sc => {
+      parts.push(`
+        <section class="summary-card" id="sum-${sc.id}">
+          <div class="summary-card-head">
+            <div>
+              <h3 class="summary-card-title"><span class="tab-num">${escapeHtml(sc.number)}</span> ${escapeHtml(sc.title)}</h3>
+              <div class="summary-card-src">${escapeHtml(sc.source)}</div>
+            </div>
+            <button class="btn summary-go-btn" type="button" data-go-ch="${sc.id}">თავი ${escapeHtml(sc.number)} →</button>
+          </div>
+          <ul>
+            ${sc.points.map(pt => `<li>${pt}</li>`).join('')}
+          </ul>
+        </section>
+      `);
+    });
+
+    if (studySummary.timeline && studySummary.timeline.length) {
+      parts.push(`<h2 class="extras-heading" id="sum-timeline">📅 მთავარი თარიღების ქრონოლოგია</h2>`);
+      parts.push(`<div class="table-wrap"><h4 class="table-title">ყველა თავის საკვანძო თარიღები</h4><div class="table-scroll"><table><thead><tr><th>წელი / ეპოქა</th><th>მოვლენა</th><th>თავი</th></tr></thead><tbody>`);
+      studySummary.timeline.forEach(([yr, ev, num]) => {
+        parts.push(`<tr><td><strong>${escapeHtml(yr)}</strong></td><td>${escapeHtml(ev)}</td><td>${escapeHtml(num)}</td></tr>`);
+      });
+      parts.push(`</tbody></table></div></div>`);
+    }
+
+    contentArea.innerHTML = parts.join('\n');
+    contentArea.querySelectorAll('[data-go-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchChapter(btn.dataset.goCh);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
   }
 
   function renderChapter() {
+    if (currentId === SUMMARY_ID) {
+      renderSummaryPage();
+      return;
+    }
+    const playerBar = document.querySelector('.player-bar');
+    if (playerBar) playerBar.hidden = false;
     const ch = getChapter();
     if (!ch) return;
     const timing = allTimings[ch.id];
@@ -1014,7 +1173,7 @@
     const div = document.createElement('li');
     div.className = 'toc-divider';
     tocList.appendChild(div);
-    [['tables-heading','📊 შემაჯამებელი ცხრილები'], ['fc-heading','🗂️ ტერმინების ბარათები'], ['quiz-heading','✅ საგამოცდო ტესტი']].forEach(([id, label]) => {
+    [['ch-summary-heading','⚡ თავის შეჯამება'], ['tables-heading','📊 შემაჯამებელი ცხრილები'], ['fc-heading','🗂️ ტერმინების ბარათები'], ['quiz-heading','✅ საგამოცდო ტესტი']].forEach(([id, label]) => {
       const li = document.createElement('li');
       li.innerHTML = `<a class="toc-link" href="#${id}">${label}</a>`;
       tocList.appendChild(li);
@@ -1072,6 +1231,13 @@
       parts.push(`</section>`);
     });
 
+    // Per-chapter Summary Box
+    const chSum = (studySummary.chapters || []).find(sc => sc.id === ch.id);
+    if (chSum) {
+      parts.push(`<h2 class="extras-heading" id="ch-summary-heading">⚡ თავი ${escapeHtml(ch.number)} — მთავარი შეჯამება</h2>`);
+      parts.push(`<div class="ch-summary-box"><ul>${chSum.points.map(pt => `<li>${pt}</li>`).join('')}</ul><div style="margin-top:12px;"><button class="btn summary-go-btn" type="button" data-go-ch="summary">★ სრული კურსის შეჯამება →</button></div></div>`);
+    }
+
     // Tables
     parts.push(`<h2 class="extras-heading" id="tables-heading">📊 შემაჯამებელი ცხრილები</h2>`);
     parts.push(`<p class="extras-sub extras-print-hide">ცხრილები, ბარათები და ტესტები განკუთვნილია გამეორებისთვის — აუდიო ახმოვანებს მხოლოდ ზემოთ მოცემულ ძირითად კონსპექტს.</p>`);
@@ -1108,6 +1274,8 @@
     }
     if (idx < chapters.length - 1) {
       parts.push(`<button class="btn btn-primary" type="button" data-go-ch="${chapters[idx + 1].id}">შემდეგი: თავი ${chapters[idx + 1].number} →</button>`);
+    } else {
+      parts.push(`<button class="btn btn-primary" type="button" data-go-ch="summary">★ სრული შეჯამება →</button>`);
     }
     parts.push(`</div>`);
 
