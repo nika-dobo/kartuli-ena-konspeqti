@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ქართული ენის კონსპექტი — 3 თავი და აუდიო (Read-Along)</title>
+<title>ქართული ენის კონსპექტი — 10 თავი და აუდიო (Read-Along)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
@@ -172,24 +172,25 @@
   /* Chapter Tabs */
   .tabs-bar {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
-    padding-bottom: 0;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
   }
   .tab-btn {
     border: none;
     background: transparent;
     color: var(--ink-soft);
     font-family: var(--font-sans);
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
-    padding: 12px 18px;
+    padding: 10px 13px;
     cursor: pointer;
     border-bottom: 3px solid transparent;
     white-space: nowrap;
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     transition: color .15s, border-color .15s, background .15s;
     border-radius: 10px 10px 0 0;
   }
@@ -843,7 +844,7 @@
         <div class="brand-mark">ქ</div>
         <div>
           <h1>ქართული ენის კონსპექტი</h1>
-          <p>3 თავი · მარტივი ახსნა · ცოცხალი აუდიო (ეკა — ka-GE-EkaNeural) · ბარათები და ტესტები</p>
+          <p>10 თავი (I–VI, IX–XII) · მარტივი ახსნა · ცოცხალი აუდიო (ეკა — ka-GE-EkaNeural) · ბარათები და ტესტები</p>
         </div>
       </div>
       <div class="header-actions">
@@ -957,14 +958,28 @@
 
   printBtn.addEventListener('click', () => window.print());
 
+  const SHORT_TITLES = {
+    ch_i: 'შესავალი და ნორმა',
+    ch_ii: 'ნათესაობა და ენები',
+    ch_iii: 'დამწერლობა',
+    ch_iv: 'ნორმირების ისტორია',
+    ch_v: 'ზმნა და ნორმები',
+    ch1: 'ენათმეცნიერება',
+    ch2: 'ტერმინოლოგია',
+    ch_x: 'სამეცნიერო ენა',
+    ch_xi: 'ენობრივი თავისუფლება',
+    ch3: 'ორთოგრაფია'
+  };
+
   function renderTabs() {
     tabsBar.innerHTML = '';
     chapters.forEach(ch => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tab-btn' + (ch.id === currentId ? ' active' : '');
-      const shortTitle = ch.id === 'ch1' ? 'ენათმეცნიერება' : ch.id === 'ch2' ? 'სპეციალური ტერმინოლოგია' : 'ორთოგრაფია და კომპოზიტები';
+      const shortTitle = SHORT_TITLES[ch.id] || ch.title;
       btn.innerHTML = `<span class="tab-num">${ch.number}</span><span>${escapeHtml(shortTitle)}</span>`;
+      btn.title = `თავი ${ch.number}: ${ch.title}`;
       btn.addEventListener('click', () => switchChapter(ch.id));
       tabsBar.appendChild(btn);
     });
