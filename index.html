@@ -274,7 +274,20 @@
     margin-bottom: 6px;
     font-size: 14.5px;
     line-height: 1.58;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    border-left: 3px solid transparent;
   }
+  .summary-card li:hover { background: var(--surface-hover); border-left-color: var(--accent-border); }
+  .summary-card li.playing-active,
+  .summary-card-title.playing-active {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+  }
+  .summary-card-title[data-block-id] { cursor: pointer; border-radius: 6px; padding: 2px 6px; border-left: 3px solid transparent; }
+  .summary-card-title[data-block-id]:hover { background: var(--surface-hover); }
   .summary-go-btn {
     padding: 6px 12px;
     font-size: 12.5px;
@@ -1066,8 +1079,18 @@
 
   function renderSummaryPage() {
     const playerBar = document.querySelector('.player-bar');
-    if (playerBar) playerBar.hidden = true;
-    audioEl.pause();
+    if (playerBar) playerBar.hidden = false;
+    const timing = allTimings[SUMMARY_ID];
+    audioEl.src = 'audio/summary.mp3';
+    audioEl.playbackRate = Number(document.querySelector('.speed-btn.active')?.dataset.speed || 1);
+    downloadAudio.href = 'audio/summary.mp3';
+    downloadAudio.setAttribute('download', 'summary-kartuli-ena.mp3');
+    playBtn.textContent = '▶';
+    seekSlider.value = 0;
+    const totalDur = timing?.duration || 0;
+    seekSlider.max = totalDur || 100;
+    playerTime.textContent = `0:00 / ${fmtTime(totalDur)}`;
+    playerNow.textContent = '★ კურსის შეჯამება · დააჭირე დაკვრას ან ნებისმიერ პუნქტს';
     activeBlockId = null;
     activeSentenceIdx = -1;
 
@@ -1089,6 +1112,7 @@
     const totalQuiz = chapters.reduce((s, c) => s + c.quiz.length, 0);
     statsBox.innerHTML = `
       <div><strong>მოცულობა:</strong> ${chapters.length} თავი · ${totalParas} აბზაცი</div>
+      <div><strong>აუდიო:</strong> ${totalDur ? fmtTime(totalDur) : '—'} · ეკა (ka-GE)</div>
       <div><strong>გამეორება:</strong> ${totalFc} ბარათი · ${totalQuiz} ტესტი</div>
       <div><strong>თარიღები:</strong> ${studySummary.timeline.length} საკვანძო თარიღი</div>
     `;
@@ -1097,24 +1121,29 @@
     parts.push(`
       <header class="ch-header">
         <div class="ch-kicker">სწრაფი საგამოცდო გამეორება · I–VI, IX–XII</div>
-        <h2 class="ch-title">★ ${escapeHtml(studySummary.title || 'კურსის სრული შეჯამება')}</h2>
+        <h2 class="ch-title" id="block-summary-title" data-block-id="summary-title" title="დააკლიკე აქედან მოსასმენად">★ ${escapeHtml(studySummary.title || 'კურსის სრული შეჯამება')}</h2>
         <p class="ch-sub">${escapeHtml(studySummary.subtitle || '')}</p>
         <div class="ch-overview">${escapeHtml(studySummary.overview || '')}</div>
+        <div class="hint-chip">🎧 <strong>Read-Along აუდიო:</strong> დააკლიკე ნებისმიერ თავს ან პუნქტს — აუდიო პირდაპირ იმ ადგილიდან დაიწყება.</div>
       </header>
     `);
 
     studySummary.chapters.forEach(sc => {
+      const hBid = `sum-${sc.id}-heading`;
       parts.push(`
         <section class="summary-card" id="sum-${sc.id}">
           <div class="summary-card-head">
             <div>
-              <h3 class="summary-card-title"><span class="tab-num">${escapeHtml(sc.number)}</span> ${escapeHtml(sc.title)}</h3>
+              <h3 class="summary-card-title" id="block-${hBid}" data-block-id="${hBid}" title="დააკლიკე აქედან მოსასმენად"><span class="tab-num">${escapeHtml(sc.number)}</span> ${escapeHtml(sc.title)}</h3>
               <div class="summary-card-src">${escapeHtml(sc.source)}</div>
             </div>
             <button class="btn summary-go-btn" type="button" data-go-ch="${sc.id}">თავი ${escapeHtml(sc.number)} →</button>
           </div>
           <ul>
-            ${sc.points.map(pt => `<li>${pt}</li>`).join('')}
+            ${sc.points.map((pt, idx) => {
+              const bid = `sum-${sc.id}-p${idx + 1}`;
+              return `<li id="block-${bid}" data-block-id="${bid}" title="დააკლიკე აქედან მოსასმენად">${pt}</li>`;
+            }).join('')}
           </ul>
         </section>
       `);
@@ -1130,6 +1159,16 @@
     }
 
     contentArea.innerHTML = parts.join('\n');
+    contentArea.querySelectorAll('[data-block-id]').forEach(el => {
+      el.addEventListener('click', () => {
+        const bid = el.dataset.blockId;
+        const bt = allTimings[SUMMARY_ID]?.blocks?.[bid];
+        if (!bt) return;
+        audioEl.currentTime = bt.start + 0.01;
+        highlightBlock(bid, -1, false);
+        audioEl.play().catch(() => {});
+      });
+    });
     contentArea.querySelectorAll('[data-go-ch]').forEach(btn => {
       btn.addEventListener('click', () => {
         switchChapter(btn.dataset.goCh);
