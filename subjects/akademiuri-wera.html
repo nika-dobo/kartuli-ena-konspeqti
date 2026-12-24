@@ -3,62 +3,1730 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>აკადემიური წერა — კონსპექტი</title>
+<title>აკადემიური წერა — კონსპექტი (9 ლექცია და აუდიო)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f6f2ea; --surface: #ffffff; --surface-2: #f1ebe0; --ink: #221d18;
-    --ink-soft: #574e45; --ink-muted: #7c7166; --border: #e3dacb;
-    --accent: #7c1d2c; --accent-soft: #f5e6e9; --accent-border: #d9a5af;
-    --shadow: 0 2px 14px rgba(42,30,18,0.06);
-    --font-sans: 'Noto Sans Georgian', system-ui, sans-serif;
-    --font-serif: 'Noto Serif Georgian', Georgia, serif;
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --surface-2: #F3EEE5;
+    --surface-hover: #EFE8DC;
+    --ink: #1F1C18;
+    --ink-soft: #544E46;
+    --ink-muted: #7C7468;
+    --accent: #7A2431;
+    --accent-soft: #F7ECEE;
+    --accent-border: #DFBAC0;
+    --accent-text: #FFFFFF;
+    --highlight-bg: #FFF3D1;
+    --highlight-border: #D9A441;
+    --ok: #256D49;
+    --ok-soft: #E8F5EE;
+    --err: #A12B2B;
+    --err-soft: #FCEAEA;
+    --border: #E3DBD0;
+    --shadow: 0 2px 10px rgba(31,28,24,0.06);
+    --shadow-lg: 0 10px 30px rgba(31,28,24,0.10);
+    --radius: 14px;
+    --font-sans: 'Noto Sans Georgian', 'Sylfaen', 'Segoe UI', system-ui, sans-serif;
+    --font-serif: 'Noto Serif Georgian', 'Sylfaen', Georgia, serif;
   }
+
   [data-theme="dark"] {
-    --bg: #151311; --surface: #1e1c19; --surface-2: #272420; --ink: #efe9df;
-    --ink-soft: #cdc3b4; --ink-muted: #988e7f; --border: #38332c;
-    --accent: #d45d72; --accent-soft: #361d23; --accent-border: #6e313d;
-    --shadow: 0 2px 16px rgba(0,0,0,0.35);
+    --bg: #141311;
+    --surface: #1D1B18;
+    --surface-2: #26231F;
+    --surface-hover: #302C26;
+    --ink: #EFEAE1;
+    --ink-soft: #BEB6A9;
+    --ink-muted: #8E8679;
+    --accent: #DF7B8A;
+    --accent-soft: #311D21;
+    --accent-border: #6E3942;
+    --accent-text: #1B1113;
+    --highlight-bg: #362E19;
+    --highlight-border: #E2B352;
+    --ok: #5AC08C;
+    --ok-soft: #172E22;
+    --err: #EB7B7B;
+    --err-soft: #351A1A;
+    --border: #332F2A;
+    --shadow: 0 2px 12px rgba(0,0,0,0.35);
+    --shadow-lg: 0 12px 36px rgba(0,0,0,0.45);
   }
-  *, *::before, *::after { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; max-width: 100%; overflow-x: clip; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; }
-  .site-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 22px; box-shadow: var(--shadow); }
-  .header-inner { max-width: 960px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-  .btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-family: var(--font-sans); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 24px 0;
+  }
+  .header-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-mark {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-text);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(19px, 2.6vw, 25px);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .brand p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+  }
+  .search-input {
+    width: 240px;
+    max-width: 60vw;
+    padding: 8px 12px 8px 34px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    font-size: 14px;
+    pointer-events: none;
+  }
+  .icon-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: background .15s, border-color .15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); border-color: var(--accent-border); }
+
+  /* Chapter Tabs */
+  .tabs-bar {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 10px 13px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: color .15s, border-color .15s, background .15s;
+    border-radius: 10px 10px 0 0;
+  }
+  .tab-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .tab-num {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    font-size: 12px;
+  }
+  .tab-btn.active .tab-num {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  .tab-btn-summary {
+    border: 1px dashed var(--accent-border);
+    margin-left: 6px;
+    color: var(--accent);
+  }
+  .tab-btn-summary .tab-num {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .ch-summary-box {
+    margin: 22px 0 8px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-left: 4px solid var(--accent);
+  }
+  .ch-summary-box ul {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+  .ch-summary-box li {
+    margin-bottom: 7px;
+    font-size: 14.5px;
+    line-height: 1.55;
+  }
+  .summary-card {
+    margin: 0 0 20px;
+    padding: 18px 22px;
+    border-radius: 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    scroll-margin-top: 96px;
+  }
+  .summary-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .summary-card-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 18px;
+    color: var(--ink);
+  }
+  .summary-card-src {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 3px;
+  }
+  .summary-card ul {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .summary-card li {
+    margin-bottom: 6px;
+    font-size: 14.5px;
+    line-height: 1.58;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+    border-left: 3px solid transparent;
+  }
+  .summary-card li:hover { background: var(--surface-hover); border-left-color: var(--accent-border); }
+  .summary-card li.playing-active,
+  .summary-card-title.playing-active {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+  }
+  .summary-card-title[data-block-id] { cursor: pointer; border-radius: 6px; padding: 2px 6px; border-left: 3px solid transparent; }
+  .summary-card-title[data-block-id]:hover { background: var(--surface-hover); }
+  .summary-go-btn {
+    padding: 6px 12px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+
+  /* Sticky Audio Player */
+  .player-bar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  [data-theme="dark"] .player-bar { background: rgba(29,27,24,0.94); }
+  .player-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .play-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-size: 16px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform .12s, opacity .15s;
+  }
+  .play-btn:hover { transform: scale(1.05); }
+  .play-btn:active { transform: scale(0.96); }
+  .skip-btn {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--ink-soft);
+    border-radius: 8px;
+    padding: 5px 8px;
+    font-size: 12px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .skip-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .player-track {
+    flex: 1;
+    min-width: 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .player-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-muted);
+    gap: 12px;
+  }
+  .player-now {
+    font-weight: 600;
+    color: var(--ink-soft);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .seek-slider {
+    width: 100%;
+    accent-color: var(--accent);
+    cursor: pointer;
+    height: 6px;
+  }
+  .speed-group {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 3px;
+    border-radius: 9px;
+  }
+  .speed-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .speed-btn.active { background: var(--surface); color: var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .toggle-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-soft);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toggle-pill.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: var(--accent-border);
+  }
+  .dl-link {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid var(--accent-border);
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .dl-link:hover { background: var(--accent-soft); }
+
+  /* Layout */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 28px 24px 80px;
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .sidebar {
+    position: sticky;
+    top: 86px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+  .sidebar-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    font-weight: 700;
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .toc-link {
+    display: block;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--ink-soft);
+    text-decoration: none;
+    font-size: 13.5px;
+    line-height: 1.4;
+    transition: background .12s, color .12s;
+  }
+  .toc-link:hover { background: var(--surface-2); color: var(--ink); }
+  .toc-link.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .toc-divider { height: 1px; background: var(--border); margin: 10px 0; }
+  .stats-box {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  /* Main Content */
+  .chapter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(22px, 3vw, 40px);
+    box-shadow: var(--shadow);
+  }
+  .ch-header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 24px;
+  }
+  .ch-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .ch-title {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(24px, 3vw, 33px);
+    line-height: 1.28;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 4px 6px;
+    margin-left: -6px;
+    transition: background .15s;
+  }
+  .ch-title:hover { background: var(--surface-2); }
+  .ch-title.playing-active {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding-left: 12px;
+  }
+  .ch-sub {
+    margin: 0 0 12px;
+    color: var(--ink-muted);
+    font-size: 14px;
+  }
+  .ch-overview {
+    background: var(--surface-2);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 14px 18px;
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .hint-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 12px;
+  }
+
+  /* Sections & Read-Along Paragraphs */
+  .section-block {
+    margin-top: 32px;
+    scroll-margin-top: 96px;
+  }
+  .section-heading-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 2px solid var(--surface-2);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+  }
+  .section-heading {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(18.5px, 2.2vw, 22px);
+    color: var(--accent);
+    cursor: pointer;
+    padding: 4px 8px;
+    margin-left: -8px;
+    border-radius: 8px;
+    transition: background .15s;
+  }
+  .section-heading:hover { background: var(--accent-soft); }
+  .section-heading.playing-active {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    padding-left: 12px;
+  }
+  .ref-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-muted);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+    user-select: none;
+    flex-shrink: 0;
+  }
+  .read-para {
+    position: relative;
+    margin: 12px 0;
+    padding: 12px 16px 12px 18px;
+    border-radius: 11px;
+    border-left: 3px solid transparent;
+    cursor: pointer;
+    transition: background .16s, border-color .16s, box-shadow .16s;
+  }
+  .read-para:hover {
+    background: var(--surface-hover);
+    border-left-color: var(--accent-border);
+  }
+  .read-para.playing-active {
+    background: var(--highlight-bg);
+    border-left: 4px solid var(--highlight-border);
+    box-shadow: 0 2px 12px rgba(217,164,65,0.16);
+  }
+  .para-body { margin: 0; }
+  .para-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    gap: 10px;
+  }
+  .para-play-hint {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    opacity: 0;
+    transition: opacity .15s;
+  }
+  .read-para:hover .para-play-hint,
+  .read-para.playing-active .para-play-hint { opacity: 1; }
+  .read-para.playing-active .para-play-hint { color: var(--accent); font-weight: 600; }
+
+  .active-sentence-bar {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: rgba(255,255,255,0.55);
+    padding: 5px 10px;
+    border-radius: 7px;
+    border-left: 2px solid var(--accent);
+  }
+  [data-theme="dark"] .active-sentence-bar { background: rgba(0,0,0,0.28); }
+
+  .note-box {
+    margin: 14px 0 6px;
+    padding: 11px 15px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px dashed var(--border);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .note-box::before {
+    content: "ℹ️ ";
+  }
+
+  /* Study Extras */
+  .extras-heading {
+    margin: 44px 0 16px;
+    padding-top: 24px;
+    border-top: 2px solid var(--border);
+    font-family: var(--font-serif);
+    font-size: 22px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    scroll-margin-top: 96px;
+  }
+  .extras-sub {
+    margin: -10px 0 18px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Tables */
+  .table-wrap {
+    margin: 18px 0 26px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .table-title {
+    margin: 0;
+    padding: 11px 16px;
+    background: var(--surface-2);
+    font-size: 14.5px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+  }
+  .table-scroll { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 13px;
+  }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--bg); }
+
+  /* Flashcards */
+  .fc-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fc-stage {
+    perspective: 1200px;
+    max-width: 680px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .fc-card {
+    position: relative;
+    min-height: 195px;
+    border-radius: 16px;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(.2,.7,.2,1);
+    box-shadow: var(--shadow-lg);
+  }
+  .fc-card.flipped { transform: rotateY(180deg); }
+  .fc-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+  }
+  .fc-front { background: var(--surface); }
+  .fc-back {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    transform: rotateY(180deg);
+  }
+  .fc-label {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .fc-text {
+    font-size: 16.5px;
+    line-height: 1.55;
+    font-weight: 500;
+  }
+  .fc-hint {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+  .fc-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, border-color .15s;
+  }
   .btn:hover { background: var(--surface-2); border-color: var(--accent-border); }
-  .wrap { max-width: 780px; margin: 56px auto; padding: 0 20px; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 48px 32px; text-align: center; box-shadow: var(--shadow); }
-  .icon { width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 18px; background: var(--accent-soft); border: 1px solid var(--accent-border); display: grid; place-items: center; font-size: 32px; }
-  .kicker { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 8px; }
-  h1 { margin: 0 0 12px; font-family: var(--font-serif); font-size: 26px; line-height: 1.3; }
-  p { margin: 0 auto 24px; max-width: 520px; color: var(--ink-soft); font-size: 15px; }
-  .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-  @media (max-width: 600px) { .wrap { margin: 28px auto; padding: 0 14px; } .card { padding: 34px 20px; } h1 { font-size: 21px; } }
+  .btn-primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  .btn-primary:hover { opacity: 0.92; background: var(--accent); }
+  .btn-ok { background: var(--ok-soft); color: var(--ok); border-color: var(--ok); }
+  .fc-progress {
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Quiz */
+  .quiz-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .quiz-item {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    background: var(--bg);
+  }
+  .quiz-q {
+    margin: 0 0 12px;
+    font-weight: 700;
+    font-size: 15.5px;
+  }
+  .quiz-opts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .quiz-opt {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 10px 13px;
+    border-radius: 9px;
+    text-align: left;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    cursor: pointer;
+    transition: border-color .12s, background .12s;
+  }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+  .quiz-opt.correct { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .quiz-opt.wrong { background: var(--err-soft); border-color: var(--err); color: var(--err); font-weight: 600; }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-explain {
+    margin-top: 10px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    background: var(--surface);
+    border-left: 3px solid var(--ok);
+    color: var(--ink-soft);
+  }
+  .quiz-explain.wrong { border-left-color: var(--err); }
+  .quiz-summary {
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-weight: 700;
+  }
+
+  /* Search results banner */
+  .search-results {
+    max-width: 1280px;
+    margin: 18px auto 0;
+    padding: 0 24px;
+  }
+  .sr-panel {
+    background: var(--surface);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+  }
+  .sr-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sr-item {
+    padding: 9px 12px;
+    border-radius: 9px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .sr-item:last-child { border-bottom: none; }
+  .sr-item:hover { background: var(--surface-2); }
+  .sr-ch { font-size: 11.5px; font-weight: 700; color: var(--accent); margin-right: 6px; }
+  mark { background: var(--highlight-bg); color: var(--ink); padding: 0 2px; border-radius: 3px; }
+
+  /* Chapter Footer Nav */
+  .ch-nav-footer {
+    margin-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 960px) {
+    html, body { max-width: 100%; overflow-x: clip; }
+    .layout { grid-template-columns: 1fr; padding: 14px 12px 56px; gap: 14px; }
+    .layout > *, .chapter-card, .sidebar, .brand, .brand > div, .player-track { min-width: 0; max-width: 100%; }
+    .sidebar { position: static; max-height: none; padding: 12px 14px; }
+    .sidebar-title {
+      margin: 0;
+      padding: 0;
+      border-bottom: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sidebar-title::after {
+      content: '▾';
+      font-size: 13px;
+      transition: transform .18s;
+    }
+    .sidebar.toc-open .sidebar-title {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar.toc-open .sidebar-title::after { transform: rotate(180deg); }
+    .sidebar:not(.toc-open) .toc-list,
+    .sidebar:not(.toc-open) .stats-box { display: none; }
+    .player-inner { padding: 8px 12px; gap: 8px; }
+    .site-header { padding: 12px 12px 0; }
+    .header-top { flex-direction: column; align-items: stretch; gap: 10px; padding-bottom: 10px; }
+    .brand { align-items: center; gap: 10px; }
+    .brand-mark { width: 38px; height: 38px; font-size: 20px; border-radius: 10px; flex-shrink: 0; }
+    .brand h1 { font-size: 19px; line-height: 1.2; }
+    .brand p { font-size: 12px; line-height: 1.35; }
+    .header-actions { width: 100%; display: flex; flex-wrap: wrap; gap: 8px; }
+    .search-wrap { flex: 1 1 100%; width: 100%; min-width: 0; }
+    .search-input { width: 100%; min-width: 0; font-size: 14px; }
+    .header-actions .icon-btn { flex: 1 1 auto; justify-content: center; padding: 7px 10px; font-size: 12.5px; }
+    .tabs-bar {
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      gap: 4px;
+      padding-bottom: 2px;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-btn { padding: 8px 10px; font-size: 12.5px; gap: 5px; flex-shrink: 0; }
+    .tab-btn-summary { margin-left: 2px; }
+  }
+
+  @media (max-width: 680px) {
+    .player-inner {
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      grid-template-areas:
+        "play back fwd meta"
+        "slider slider slider slider"
+        "controls controls controls controls";
+      align-items: center;
+      gap: 6px 8px;
+      padding: 8px 12px;
+    }
+    .play-btn { grid-area: play; width: 36px; height: 36px; font-size: 14px; }
+    #backBtn { grid-area: back; padding: 5px 7px; font-size: 12px; }
+    #fwdBtn { grid-area: fwd; padding: 5px 7px; font-size: 12px; }
+    .player-track { display: contents; }
+    .player-meta { grid-area: meta; min-width: 0; gap: 6px; font-size: 11.5px; }
+    .player-now { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+    #playerTime { flex-shrink: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .seek-slider { grid-area: slider; width: 100%; margin: 2px 0; }
+    .speed-group { grid-area: controls; justify-self: start; }
+    .speed-btn { padding: 4px 7px; font-size: 11.5px; }
+    #autoScrollBtn, #downloadAudio { display: none; }
+    .chapter-card { padding: 20px 16px; border-radius: 14px; }
+    .ch-title { font-size: 23px; line-height: 1.28; }
+    .ch-overview, .ch-summary-box, .summary-card { padding: 14px 15px; }
+    .section-heading-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .section-heading { font-size: 18px; }
+    .read-para { padding: 10px 12px; font-size: 15px; }
+    .summary-card-head { flex-direction: column; gap: 8px; }
+    .summary-go-btn { align-self: flex-start; }
+    .summary-card-title { font-size: 16.5px; }
+    .table-wrap { max-width: 100%; }
+    .table-scroll { max-width: 100%; -webkit-overflow-scrolling: touch; }
+    table { font-size: 13px; }
+    th, td { padding: 8px 10px; }
+    .ch-nav-footer { flex-direction: column; }
+    .ch-nav-footer .btn { width: 100%; justify-content: center; }
+    .search-results { padding: 0 12px; }
+    .fc-card { padding: 20px 16px; min-height: 130px; }
+    .extras-heading { font-size: 19px; margin-top: 32px; }
+    .quiz-summary { flex-direction: column; align-items: stretch; text-align: center; }
+  }
+
+  /* Keep page strictly overflow-free across all screens */
+  html, body { max-width: 100%; overflow-x: clip; }
+  .chapter-card, .sidebar, .table-wrap, .table-scroll { min-width: 0; max-width: 100%; }
+
+  @media print {
+    .site-header .header-actions, .tabs-bar, .player-bar, .sidebar, .para-play-hint, .fc-wrap, .quiz-list, .quiz-summary, .ch-nav-footer, .search-results, #fc-heading, #quiz-heading, .extras-print-hide { display: none !important; }
+    body { background: #fff; color: #000; font-size: 11.5pt; line-height: 1.55; }
+    .layout { display: block; padding: 0; }
+    .chapter-card { border: none; box-shadow: none; padding: 0; }
+    .read-para { padding: 4px 0; border: none; background: transparent !important; }
+    .section-block { break-inside: auto; }
+    .table-wrap { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
+
 <header class="site-header">
   <div class="header-inner">
-    <a class="btn" href="../index.html">← საგნები</a>
-    <button id="themeBtn" class="btn" type="button">🌙 მუქი</button>
+    <div class="header-top">
+      <div class="brand">
+        <a href="../index.html" class="brand-mark" title="მთავარი გვერდი — საგნების არჩევა" style="text-decoration:none;">ა</a>
+        <div>
+          <h1>აკადემიური წერა</h1>
+          <p>I კურსი · I სემესტრი · 9 ლექცია (I, II, IV–VI, IX–XII) · ცოცხალი აუდიო</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="../index.html" class="icon-btn" style="text-decoration:none;" title="დაბრუნება საგნების გვერდზე">← საგნები</a>
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input id="searchInput" class="search-input" type="search" placeholder="ძებნა ყველა თავში..." aria-label="ძებნა კონსპექტში">
+        </div>
+        <button id="themeBtn" class="icon-btn" type="button" title="თემის შეცვლა">🌙 მუქი</button>
+        <button id="printBtn" class="icon-btn" type="button" title="PDF-ად დაბეჭდვა">🖨️ PDF / ბეჭდვა</button>
+      </div>
+    </div>
+    <nav id="tabsBar" class="tabs-bar" aria-label="თავები"></nav>
   </div>
 </header>
-<main class="wrap">
-  <div class="card">
-    <div class="icon">✍️</div>
-    <div class="kicker">I კურსი · I სემესტრი</div>
-    <h1>აკადემიური წერა</h1>
-    <p>ამ საგნის კონსპექტი ჯერ ცარიელია. მასალების მოწოდებისთანავე აქ დაემატება თავები, შეჯამება, აუდიო, ბარათები და ტესტები.</p>
-    <a class="btn btn-primary" href="../index.html">← დაბრუნება მთავარ გვერდზე</a>
+
+<div class="player-bar" role="region" aria-label="აუდიო პლეერი">
+  <div class="player-inner">
+    <button id="playBtn" class="play-btn" type="button" aria-label="დაკვრა / პაუზა">▶</button>
+    <button id="backBtn" class="skip-btn" type="button" title="-5 წამი">−5წ</button>
+    <button id="fwdBtn" class="skip-btn" type="button" title="+5 წამი">+5წ</button>
+    <div class="player-track">
+      <div class="player-meta">
+        <span id="playerNow" class="player-now">აირჩიე აბზაცი ან დააჭირე დაკვრას</span>
+        <span id="playerTime">0:00 / 0:00</span>
+      </div>
+      <input id="seekSlider" class="seek-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="აუდიო პოზიცია">
+    </div>
+    <div class="speed-group" aria-label="სიჩქარე">
+      <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+      <button class="speed-btn active" data-speed="1" type="button">1x</button>
+      <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+      <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+    </div>
+    <button id="autoScrollBtn" class="toggle-pill active" type="button" title="ავტომატური გადახვევა მიმდინარე აბზაცზე">↕ ავტო-სქროლი</button>
+    <a id="downloadAudio" class="dl-link" href="#" download>⬇ MP3</a>
   </div>
+  <audio id="audioEl" preload="metadata"></audio>
+</div>
+
+<div id="searchResults" class="search-results" hidden></div>
+
+<main class="layout">
+  <aside class="sidebar" aria-label="შინაარსი">
+    <h2 class="sidebar-title">ამ ლექციის შინაარსი</h2>
+    <ul id="tocList" class="toc-list"></ul>
+    <div id="statsBox" class="stats-box"></div>
+  </aside>
+
+  <article id="contentArea" class="chapter-card"></article>
 </main>
+
+<script src="../data/aw/chapters.js"></script>
+<script src="../data/aw/timings.js"></script>
+<script src="../data/aw/summary.js"></script>
 <script>
-  const tb = document.getElementById('themeBtn');
-  function setT(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem('ke_theme', t); tb.textContent = t==='dark'?'☀️ ნათელი':'🌙 მუქი'; }
-  setT(localStorage.getItem('ke_theme') || 'light');
-  tb.addEventListener('click', ()=> setT(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark'));
+(function () {
+  const chapters = window.STUDY_DATA || [];
+  const allTimings = window.AUDIO_TIMINGS || {};
+  const studySummary = window.STUDY_SUMMARY || { chapters: [], timeline: [] };
+  const SUMMARY_ID = 'summary';
+
+  let currentId = localStorage.getItem('aw_ch') || (chapters[0] && chapters[0].id);
+  if (currentId !== SUMMARY_ID && !chapters.some(c => c.id === currentId)) currentId = chapters[0]?.id;
+
+  let autoScroll = true;
+  let activeBlockId = null;
+  let activeSentenceIdx = -1;
+  let fcIndex = 0;
+  let fcKnown = JSON.parse(localStorage.getItem('aw_fc_known') || '{}');
+  let quizAnswers = JSON.parse(localStorage.getItem('aw_quiz_ans') || '{}');
+
+  const tabsBar = document.getElementById('tabsBar');
+  const sidebarEl = document.querySelector('.sidebar');
+  const sidebarTitleEl = document.querySelector('.sidebar-title');
+  if (sidebarTitleEl && sidebarEl) {
+    sidebarTitleEl.addEventListener('click', () => {
+      if (window.innerWidth <= 960) sidebarEl.classList.toggle('toc-open');
+    });
+  }
+  const tocList = document.getElementById('tocList');
+  const statsBox = document.getElementById('statsBox');
+  const contentArea = document.getElementById('contentArea');
+  const audioEl = document.getElementById('audioEl');
+  const playBtn = document.getElementById('playBtn');
+  const backBtn = document.getElementById('backBtn');
+  const fwdBtn = document.getElementById('fwdBtn');
+  const seekSlider = document.getElementById('seekSlider');
+  const playerTime = document.getElementById('playerTime');
+  const playerNow = document.getElementById('playerNow');
+  const downloadAudio = document.getElementById('downloadAudio');
+  const autoScrollBtn = document.getElementById('autoScrollBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const printBtn = document.getElementById('printBtn');
+  const searchInput = document.getElementById('searchInput');
+  const searchResults = document.getElementById('searchResults');
+
+  function fmtTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) sec = 0;
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function getChapter() {
+    return chapters.find(c => c.id === currentId);
+  }
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('ke_theme', theme);
+    themeBtn.textContent = theme === 'dark' ? '☀️ ნათელი' : '🌙 მუქი';
+  }
+  setTheme(localStorage.getItem('ke_theme') || 'light');
+  themeBtn.addEventListener('click', () => {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  printBtn.addEventListener('click', () => window.print());
+
+  const SHORT_TITLES = {
+    aw_i: 'საგანი და კვლევა',
+    aw_ii: 'ესე და აბზაცი',
+    aw_iv: 'კრიტიკული აზროვნება',
+    aw_v: 'ნაშრომის სტრუქტურა',
+    aw_vi: 'მზადება ნაშრომისთვის',
+    aw_ix: 'წყაროების მოძიება',
+    aw_x: 'კითხვა და არგუმენტაცია',
+    aw_xi: 'პლაგიატი და დამოწმება',
+    aw_xii: 'რედაქტირება და Peer-Review'
+  };
+
+  function renderTabs() {
+    tabsBar.innerHTML = '';
+    chapters.forEach(ch => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'tab-btn' + (ch.id === currentId ? ' active' : '');
+      const shortTitle = SHORT_TITLES[ch.id] || ch.title;
+      btn.innerHTML = `<span class="tab-num">${ch.number}</span><span>${escapeHtml(shortTitle)}</span>`;
+      btn.title = `ლექცია ${ch.number}: ${ch.title}`;
+      btn.addEventListener('click', () => switchChapter(ch.id));
+      tabsBar.appendChild(btn);
+    });
+    // Master Summary Tab
+    const sBtn = document.createElement('button');
+    sBtn.type = 'button';
+    sBtn.className = 'tab-btn tab-btn-summary' + (currentId === SUMMARY_ID ? ' active' : '');
+    sBtn.innerHTML = `<span class="tab-num">★</span><span>შეჯამება</span>`;
+    sBtn.title = 'კურსის სრული შეჯამება — ყველა ლექციის მთავარი დეტალები';
+    sBtn.addEventListener('click', () => switchChapter(SUMMARY_ID));
+    tabsBar.appendChild(sBtn);
+    // Keep active tab neatly scrolled into view on mobile/narrow screens
+    requestAnimationFrame(() => {
+      const act = tabsBar.querySelector('.tab-btn.active');
+      if (act) act.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    });
+  }
+
+  function renderSummaryPage() {
+    const playerBar = document.querySelector('.player-bar');
+    if (playerBar) playerBar.hidden = false;
+    const timing = allTimings[SUMMARY_ID];
+    audioEl.src = '../audio/aw/summary.mp3';
+    audioEl.playbackRate = Number(document.querySelector('.speed-btn.active')?.dataset.speed || 1);
+    downloadAudio.href = '../audio/aw/summary.mp3';
+    downloadAudio.setAttribute('download', 'summary-kartuli-ena.mp3');
+    playBtn.textContent = '▶';
+    seekSlider.value = 0;
+    const totalDur = timing?.duration || 0;
+    seekSlider.max = totalDur || 100;
+    playerTime.textContent = `0:00 / ${fmtTime(totalDur)}`;
+    playerNow.textContent = '★ კურსის შეჯამება · დააჭირე დაკვრას ან ნებისმიერ პუნქტს';
+    activeBlockId = null;
+    activeSentenceIdx = -1;
+
+    tocList.innerHTML = '';
+    studySummary.chapters.forEach(sc => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="toc-link" href="#sum-${sc.id}"><strong>${escapeHtml(sc.number)}.</strong> ${escapeHtml(SHORT_TITLES[sc.id] || sc.title)}</a>`;
+      tocList.appendChild(li);
+    });
+    const div = document.createElement('li');
+    div.className = 'toc-divider';
+    tocList.appendChild(div);
+    const tlLi = document.createElement('li');
+    tlLi.innerHTML = `<a class="toc-link" href="#sum-timeline">📅 მთავარი თარიღები</a>`;
+    tocList.appendChild(tlLi);
+
+    const totalParas = chapters.reduce((s, c) => s + c.sections.reduce((a, x) => a + x.blocks.length, 0), 0);
+    const totalFc = chapters.reduce((s, c) => s + c.flashcards.length, 0);
+    const totalQuiz = chapters.reduce((s, c) => s + c.quiz.length, 0);
+    statsBox.innerHTML = `
+      <div><strong>მოცულობა:</strong> ${chapters.length} ლექცია · ${totalParas} აბზაცი</div>
+      <div><strong>აუდიო:</strong> ${totalDur ? fmtTime(totalDur) : '—'} · ეკა (ka-GE)</div>
+      <div><strong>გამეორება:</strong> ${totalFc} ბარათი · ${totalQuiz} ტესტი</div>
+      <div><strong>თარიღები:</strong> ${studySummary.timeline.length} საკვანძო თარიღი</div>
+    `;
+
+    const parts = [];
+    parts.push(`
+      <header class="ch-header">
+        <div class="ch-kicker">სწრაფი საგამოცდო გამეორება · I, II, IV–VI, IX–XII</div>
+        <h2 class="ch-title" id="block-summary-title" data-block-id="summary-title" title="დააკლიკე აქედან მოსასმენად">★ ${escapeHtml(studySummary.title || 'კურსის სრული შეჯამება')}</h2>
+        <p class="ch-sub">${escapeHtml(studySummary.subtitle || '')}</p>
+        <div class="ch-overview">${escapeHtml(studySummary.overview || '')}</div>
+        <div class="hint-chip">🎧 <strong>Read-Along აუდიო:</strong> დააკლიკე ნებისმიერ თავს ან პუნქტს — აუდიო პირდაპირ იმ ადგილიდან დაიწყება.</div>
+      </header>
+    `);
+
+    studySummary.chapters.forEach(sc => {
+      const hBid = `sum-${sc.id}-heading`;
+      parts.push(`
+        <section class="summary-card" id="sum-${sc.id}">
+          <div class="summary-card-head">
+            <div>
+              <h3 class="summary-card-title" id="block-${hBid}" data-block-id="${hBid}" title="დააკლიკე აქედან მოსასმენად"><span class="tab-num">${escapeHtml(sc.number)}</span> ${escapeHtml(sc.title)}</h3>
+              <div class="summary-card-src">${escapeHtml(sc.source)}</div>
+            </div>
+            <button class="btn summary-go-btn" type="button" data-go-ch="${sc.id}">ლექცია ${escapeHtml(sc.number)} →</button>
+          </div>
+          <ul>
+            ${sc.points.map((pt, idx) => {
+              const bid = `sum-${sc.id}-p${idx + 1}`;
+              return `<li id="block-${bid}" data-block-id="${bid}" title="დააკლიკე აქედან მოსასმენად">${pt}</li>`;
+            }).join('')}
+          </ul>
+        </section>
+      `);
+    });
+
+    if (studySummary.timeline && studySummary.timeline.length) {
+      parts.push(`<h2 class="extras-heading" id="sum-timeline">📅 მთავარი თარიღების ქრონოლოგია</h2>`);
+      parts.push(`<div class="table-wrap"><h4 class="table-title">ყველა ლექციის საკვანძო თარიღები</h4><div class="table-scroll"><table><thead><tr><th>წელი / ეპოქა</th><th>მოვლენა</th><th>თავი</th></tr></thead><tbody>`);
+      studySummary.timeline.forEach(([yr, ev, num]) => {
+        parts.push(`<tr><td><strong>${escapeHtml(yr)}</strong></td><td>${escapeHtml(ev)}</td><td>${escapeHtml(num)}</td></tr>`);
+      });
+      parts.push(`</tbody></table></div></div>`);
+    }
+
+    contentArea.innerHTML = parts.join('\n');
+    contentArea.querySelectorAll('[data-block-id]').forEach(el => {
+      el.addEventListener('click', () => {
+        const bid = el.dataset.blockId;
+        const bt = allTimings[SUMMARY_ID]?.blocks?.[bid];
+        if (!bt) return;
+        audioEl.currentTime = bt.start + 0.01;
+        highlightBlock(bid, -1, false);
+        audioEl.play().catch(() => {});
+      });
+    });
+    contentArea.querySelectorAll('[data-go-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchChapter(btn.dataset.goCh);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+  }
+
+  function renderChapter() {
+    if (currentId === SUMMARY_ID) {
+      renderSummaryPage();
+      return;
+    }
+    const playerBar = document.querySelector('.player-bar');
+    if (playerBar) playerBar.hidden = false;
+    const ch = getChapter();
+    if (!ch) return;
+    const timing = allTimings[ch.id];
+
+    // Load audio
+    audioEl.src = '../' + ch.audioFile;
+    audioEl.playbackRate = Number(document.querySelector('.speed-btn.active')?.dataset.speed || 1);
+    downloadAudio.href = '../' + ch.audioFile;
+    downloadAudio.setAttribute('download', `${ch.id}-kartuli-ena.mp3`);
+    playBtn.textContent = '▶';
+    seekSlider.value = 0;
+    const totalDur = timing?.duration || 0;
+    seekSlider.max = totalDur || 100;
+    playerTime.textContent = `0:00 / ${fmtTime(totalDur)}`;
+    playerNow.textContent = `ლექცია ${ch.number} · დააჭირე დაკვრას ან ნებისმიერ აბზაცს`;
+    activeBlockId = null;
+    activeSentenceIdx = -1;
+
+    // Sidebar TOC
+    tocList.innerHTML = '';
+    ch.sections.forEach(sec => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="toc-link" href="#${sec.id}" data-sec="${sec.id}">${escapeHtml(sec.title)}</a>`;
+      tocList.appendChild(li);
+    });
+    const div = document.createElement('li');
+    div.className = 'toc-divider';
+    tocList.appendChild(div);
+    [['ch-summary-heading','⚡ ლექციის შეჯამება'], ['tables-heading','📊 შემაჯამებელი ცხრილები'], ['fc-heading','🗂️ ტერმინების ბარათები'], ['quiz-heading','✅ საგამოცდო ტესტი']].forEach(([id, label]) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<a class="toc-link" href="#${id}">${label}</a>`;
+      tocList.appendChild(li);
+    });
+
+    const paraCount = ch.sections.reduce((sum, s) => sum + s.blocks.length, 0);
+    const knownCount = ch.flashcards.filter((_, i) => fcKnown[`${ch.id}-${i}`]).length;
+    statsBox.innerHTML = `
+      <div><strong>წყარო:</strong> ${escapeHtml(ch.sourceLabel)}</div>
+      <div><strong>აუდიო:</strong> ${totalDur ? fmtTime(totalDur) : '—'} · ეკა (ka-GE)</div>
+      <div><strong>მოცულობა:</strong> ${ch.sections.length} ქველექცია · ${paraCount} აბზაცი</div>
+      <div><strong>ბარათები:</strong> ${knownCount}/${ch.flashcards.length} ათვისებული</div>
+    `;
+
+    // Main content
+    const parts = [];
+    parts.push(`
+      <header class="ch-header">
+        <div class="ch-kicker">ლექცია ${ch.number} · ${escapeHtml(ch.sourceLabel)}</div>
+        <h2 class="ch-title" id="block-${ch.id}-title" data-block-id="${ch.id}-title" title="დააკლიკე აქედან მოსასმენად">${escapeHtml(ch.title)}</h2>
+        <p class="ch-sub">${escapeHtml(ch.subtitle)}</p>
+        <div class="ch-overview">${escapeHtml(ch.overview)}</div>
+        <div class="hint-chip">🎧 <strong>Read-Along რჩევა:</strong> დააკლიკე ნებისმიერ აბზაცს ან სათაურს — აუდიო პირდაპირ იმ ადგილიდან დაიწყება. კლავიატურით: <code>Space</code> პაუზა/დაკვრა, <code>← / →</code> ±5 წმ.</div>
+      </header>
+    `);
+
+    ch.sections.forEach(sec => {
+      const headingId = `${sec.id}-heading`;
+      parts.push(`<section class="section-block" id="${sec.id}">`);
+      parts.push(`
+        <div class="section-heading-row">
+          <h3 class="section-heading" id="block-${headingId}" data-block-id="${headingId}" title="დააკლიკე ამ ქვეთავიდან მოსასმენად">${escapeHtml(sec.title)}</h3>
+          <span class="ref-badge">${escapeHtml(sec.ref)}</span>
+        </div>
+      `);
+      sec.blocks.forEach(blk => {
+        const bt = timing?.blocks?.[blk.id];
+        const tsLabel = bt ? fmtTime(bt.start) : '';
+        parts.push(`
+          <div class="read-para" id="block-${blk.id}" data-block-id="${blk.id}" title="დააკლიკე აქედან მოსასმენად">
+            <p class="para-body">${blk.html}</p>
+            <div class="para-meta">
+              <span class="para-play-hint">🎧 მოსმენა აქედან ${tsLabel ? '(' + tsLabel + ')' : ''}</span>
+              <span class="ref-badge">${escapeHtml(blk.ref)}</span>
+            </div>
+            <div class="active-sentence-bar" hidden></div>
+          </div>
+        `);
+      });
+      if (sec.notes) {
+        sec.notes.forEach(n => {
+          parts.push(`<div class="note-box">${n}</div>`);
+        });
+      }
+      parts.push(`</section>`);
+    });
+
+    // Per-chapter Summary Box
+    const chSum = (studySummary.chapters || []).find(sc => sc.id === ch.id);
+    if (chSum) {
+      parts.push(`<h2 class="extras-heading" id="ch-summary-heading">⚡ ლექცია ${escapeHtml(ch.number)} — მთავარი შეჯამება</h2>`);
+      parts.push(`<div class="ch-summary-box"><ul>${chSum.points.map(pt => `<li>${pt}</li>`).join('')}</ul><div style="margin-top:12px;"><button class="btn summary-go-btn" type="button" data-go-ch="summary">★ სრული კურსის შეჯამება →</button></div></div>`);
+    }
+
+    // Tables
+    parts.push(`<h2 class="extras-heading" id="tables-heading">📊 შემაჯამებელი ცხრილები</h2>`);
+    parts.push(`<p class="extras-sub extras-print-hide">ცხრილები, ბარათები და ტესტები განკუთვნილია გამეორებისთვის — აუდიო ახმოვანებს მხოლოდ ზემოთ მოცემულ ძირითად კონსპექტს.</p>`);
+    ch.tables.forEach(tbl => {
+      parts.push(`<div class="table-wrap"><h4 class="table-title">${escapeHtml(tbl.title)}</h4><div class="table-scroll"><table><thead><tr>`);
+      tbl.headers.forEach(h => parts.push(`<th>${escapeHtml(h)}</th>`));
+      parts.push(`</tr></thead><tbody>`);
+      tbl.rows.forEach(r => {
+        parts.push(`<tr>`);
+        r.forEach(cell => parts.push(`<td>${escapeHtml(cell)}</td>`));
+        parts.push(`</tr>`);
+      });
+      parts.push(`</tbody></table></div></div>`);
+    });
+
+    // Flashcards
+    parts.push(`<h2 class="extras-heading" id="fc-heading">🗂️ ტერმინების ბარათები (Flashcards)</h2>`);
+    parts.push(`<p class="extras-sub extras-print-hide">დააკლიკე ბარათს პასუხის სანახავად და მონიშნე ათვისებული ტერმინები (პროგრესი ინახება ბრაუზერში).</p>`);
+    parts.push(`<div class="fc-wrap" id="fcWrap"></div>`);
+
+    // Quiz
+    parts.push(`<h2 class="extras-heading" id="quiz-heading">✅ საგამოცდო ტესტი თვითშემოწმებისთვის</h2>`);
+    parts.push(`<p class="extras-sub extras-print-hide">აირჩიე სწორი პასუხი — ეგრევე გამოჩნდება განმარტება წყაროზე მითითებით.</p>`);
+    parts.push(`<div class="quiz-list" id="quizList"></div>`);
+    parts.push(`<div class="quiz-summary" id="quizSummary"></div>`);
+
+    // Footer nav
+    const idx = chapters.findIndex(c => c.id === ch.id);
+    parts.push(`<div class="ch-nav-footer">`);
+    if (idx > 0) {
+      parts.push(`<button class="btn" type="button" data-go-ch="${chapters[idx - 1].id}">← ლექცია ${chapters[idx - 1].number}</button>`);
+    } else {
+      parts.push(`<span></span>`);
+    }
+    if (idx < chapters.length - 1) {
+      parts.push(`<button class="btn btn-primary" type="button" data-go-ch="${chapters[idx + 1].id}">შემდეგი: ლექცია ${chapters[idx + 1].number} →</button>`);
+    } else {
+      parts.push(`<button class="btn btn-primary" type="button" data-go-ch="summary">★ სრული შეჯამება →</button>`);
+    }
+    parts.push(`</div>`);
+
+    contentArea.innerHTML = parts.join('');
+
+    // Click-to-seek bindings
+    contentArea.querySelectorAll('[data-block-id]').forEach(el => {
+      el.addEventListener('click', () => {
+        const bid = el.dataset.blockId;
+        const bt = allTimings[ch.id]?.blocks?.[bid];
+        if (!bt) return;
+        audioEl.currentTime = bt.start + 0.01;
+        highlightBlock(bid, -1, false);
+        audioEl.play().catch(() => {});
+      });
+    });
+
+    contentArea.querySelectorAll('[data-go-ch]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchChapter(btn.dataset.goCh);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    fcIndex = 0;
+    renderFlashcard();
+    renderQuiz();
+  }
+
+  function renderFlashcard() {
+    const ch = getChapter();
+    const wrap = document.getElementById('fcWrap');
+    if (!wrap || !ch.flashcards.length) return;
+    if (fcIndex >= ch.flashcards.length) fcIndex = 0;
+    if (fcIndex < 0) fcIndex = ch.flashcards.length - 1;
+    const card = ch.flashcards[fcIndex];
+    const key = `${ch.id}-${fcIndex}`;
+    const isKnown = !!fcKnown[key];
+    const totalKnown = ch.flashcards.filter((_, i) => fcKnown[`${ch.id}-${i}`]).length;
+
+    wrap.innerHTML = `
+      <div class="fc-stage">
+        <div class="fc-card" id="fcCard">
+          <div class="fc-face fc-front">
+            <span class="fc-label">კითხვა ${fcIndex + 1} / ${ch.flashcards.length} ${isKnown ? '· ✓ ნასწავლია' : ''}</span>
+            <div class="fc-text">${escapeHtml(card.q)}</div>
+            <span class="fc-hint">დააკლიკე გადასაბრუნებლად</span>
+          </div>
+          <div class="fc-face fc-back">
+            <span class="fc-label">პასუხი</span>
+            <div class="fc-text">${escapeHtml(card.a)}</div>
+            <span class="fc-hint">დააკლიკე უკან გადასაბრუნებლად</span>
+          </div>
+        </div>
+      </div>
+      <div class="fc-controls">
+        <button class="btn" id="fcPrev" type="button">← წინა</button>
+        <button class="btn ${isKnown ? 'btn-ok' : ''}" id="fcMark" type="button">${isKnown ? '✓ ათვისებულია' : '○ მოვნიშნო ათვისებულად'}</button>
+        <button class="btn btn-primary" id="fcNext" type="button">შემდეგი →</button>
+      </div>
+      <div class="fc-progress">ათვისებული ბარათები ამ თავში: <strong>${totalKnown} / ${ch.flashcards.length}</strong></div>
+    `;
+    const cardEl = document.getElementById('fcCard');
+    cardEl.addEventListener('click', () => cardEl.classList.toggle('flipped'));
+    document.getElementById('fcPrev').addEventListener('click', () => { fcIndex--; renderFlashcard(); });
+    document.getElementById('fcNext').addEventListener('click', () => { fcIndex++; renderFlashcard(); });
+    document.getElementById('fcMark').addEventListener('click', () => {
+      fcKnown[key] = !fcKnown[key];
+      localStorage.setItem('aw_fc_known', JSON.stringify(fcKnown));
+      renderFlashcard();
+      // update sidebar count
+      const knownCount = ch.flashcards.filter((_, i) => fcKnown[`${ch.id}-${i}`]).length;
+      statsBox.querySelector('div:last-child').innerHTML = `<strong>ბარათები:</strong> ${knownCount}/${ch.flashcards.length} ათვისებული`;
+    });
+  }
+
+  function renderQuiz() {
+    const ch = getChapter();
+    const list = document.getElementById('quizList');
+    const summary = document.getElementById('quizSummary');
+    if (!list) return;
+    let answered = 0;
+    let right = 0;
+
+    list.innerHTML = ch.quiz.map((item, qi) => {
+      const key = `${ch.id}-${qi}`;
+      const chosen = quizAnswers[key];
+      const isDone = chosen !== undefined;
+      if (isDone) {
+        answered++;
+        if (chosen === item.correct) right++;
+      }
+      const optsHtml = item.options.map((opt, oi) => {
+        let cls = 'quiz-opt';
+        if (isDone) {
+          if (oi === item.correct) cls += ' correct';
+          else if (oi === chosen && chosen !== item.correct) cls += ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-qi="${qi}" data-oi="${oi}" ${isDone ? 'disabled' : ''}>${escapeHtml(opt)}</button>`;
+      }).join('');
+      const expHtml = isDone ? `<div class="quiz-explain ${chosen === item.correct ? '' : 'wrong'}">${chosen === item.correct ? '✅ სწორია! ' : '❌ არასწორია. '}${escapeHtml(item.explain)}</div>` : '';
+      return `<div class="quiz-item"><p class="quiz-q">${escapeHtml(item.q)}</p><div class="quiz-opts">${optsHtml}</div>${expHtml}</div>`;
+    }).join('');
+
+    list.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qi = Number(btn.dataset.qi);
+        const oi = Number(btn.dataset.oi);
+        quizAnswers[`${ch.id}-${qi}`] = oi;
+        localStorage.setItem('aw_quiz_ans', JSON.stringify(quizAnswers));
+        renderQuiz();
+      });
+    });
+
+    summary.innerHTML = `
+      <span>შედეგი: ${right} / ${ch.quiz.length} სწორი (პასუხგაცემულია: ${answered}/${ch.quiz.length})</span>
+      <button class="btn" id="quizReset" type="button">↻ ტესტის თავიდან დაწყება</button>
+    `;
+    document.getElementById('quizReset').addEventListener('click', () => {
+      ch.quiz.forEach((_, qi) => delete quizAnswers[`${ch.id}-${qi}`]);
+      localStorage.setItem('aw_quiz_ans', JSON.stringify(quizAnswers));
+      renderQuiz();
+    });
+  }
+
+  function switchChapter(id) {
+    if (id === currentId) return;
+    audioEl.pause();
+    currentId = id;
+    localStorage.setItem('aw_ch', id);
+    renderTabs();
+    renderChapter();
+    if (sidebarEl && window.innerWidth <= 960) sidebarEl.classList.remove('toc-open');
+  }
+
+  // Audio Read-Along sync
+  function highlightBlock(bid, sentIdx, shouldScroll) {
+    if (bid !== activeBlockId) {
+      if (activeBlockId) {
+        const prev = document.getElementById('block-' + activeBlockId);
+        if (prev) {
+          prev.classList.remove('playing-active');
+          const sb = prev.querySelector('.active-sentence-bar');
+          if (sb) sb.hidden = true;
+        }
+      }
+      activeBlockId = bid;
+      activeSentenceIdx = -1;
+      const cur = document.getElementById('block-' + bid);
+      if (cur) {
+        cur.classList.add('playing-active');
+        if (shouldScroll && autoScroll) {
+          const rect = cur.getBoundingClientRect();
+          if (rect.top < 90 || rect.bottom > window.innerHeight - 60) {
+            cur.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+      }
+    }
+    const ch = getChapter();
+    const bt = allTimings[ch?.id]?.blocks?.[bid];
+    if (bt && sentIdx !== activeSentenceIdx) {
+      activeSentenceIdx = sentIdx;
+      const cur = document.getElementById('block-' + bid);
+      const sb = cur?.querySelector('.active-sentence-bar');
+      if (sb) {
+        if (sentIdx >= 0 && bt.sentences?.[sentIdx]?.text) {
+          sb.textContent = '🔊 ' + bt.sentences[sentIdx].text;
+          sb.hidden = false;
+        } else {
+          sb.hidden = true;
+        }
+      }
+    }
+  }
+
+  function syncReadAlong() {
+    const ch = getChapter();
+    const timing = allTimings[ch?.id];
+    const t = audioEl.currentTime;
+    const dur = audioEl.duration || timing?.duration || 0;
+    if (dur) {
+      seekSlider.max = dur;
+      seekSlider.value = t;
+      playerTime.textContent = `${fmtTime(t)} / ${fmtTime(dur)}`;
+    }
+    if (!timing) return;
+    let found = null;
+    for (const bid of timing.order) {
+      const b = timing.blocks[bid];
+      if (t >= b.start - 0.05 && t <= b.end + 0.15) {
+        found = bid;
+        break;
+      }
+    }
+    if (found) {
+      const b = timing.blocks[found];
+      let sIdx = -1;
+      if (b.sentences && b.sentences.length > 1) {
+        sIdx = b.sentences.findIndex(s => t >= s.start - 0.08 && t <= s.end + 0.1);
+      }
+      highlightBlock(found, sIdx, true);
+      if (b.kind === 'title') playerNow.textContent = `ლექცია ${ch.number} — სათაური`;
+      else if (b.kind === 'heading') {
+        const sec = ch.sections.find(s => `${s.id}-heading` === found);
+        playerNow.textContent = sec ? sec.title : 'ქვეთავი';
+      } else {
+        const sec = ch.sections.find(s => s.blocks.some(x => x.id === found));
+        playerNow.textContent = sec ? sec.title : ch.title;
+      }
+    }
+  }
+
+  playBtn.addEventListener('click', () => {
+    if (audioEl.paused) audioEl.play().catch(() => {});
+    else audioEl.pause();
+  });
+  audioEl.addEventListener('play', () => { playBtn.textContent = '⏸'; });
+  audioEl.addEventListener('pause', () => { playBtn.textContent = '▶'; });
+  audioEl.addEventListener('ended', () => { playBtn.textContent = '▶'; });
+  audioEl.addEventListener('timeupdate', syncReadAlong);
+  audioEl.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(audioEl.duration)) {
+      seekSlider.max = audioEl.duration;
+      playerTime.textContent = `${fmtTime(audioEl.currentTime)} / ${fmtTime(audioEl.duration)}`;
+    }
+  });
+  seekSlider.addEventListener('input', () => {
+    audioEl.currentTime = Number(seekSlider.value);
+    syncReadAlong();
+  });
+  backBtn.addEventListener('click', () => { audioEl.currentTime = Math.max(0, audioEl.currentTime - 5); });
+  fwdBtn.addEventListener('click', () => { audioEl.currentTime = Math.min(audioEl.duration || 99999, audioEl.currentTime + 5); });
+
+  document.querySelectorAll('.speed-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.speed-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      audioEl.playbackRate = Number(btn.dataset.speed);
+    });
+  });
+
+  autoScrollBtn.addEventListener('click', () => {
+    autoScroll = !autoScroll;
+    autoScrollBtn.classList.toggle('active', autoScroll);
+  });
+
+  // Keyboard shortcuts
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+    if (e.code === 'Space') { e.preventDefault(); playBtn.click(); }
+    else if (e.code === 'ArrowLeft') { e.preventDefault(); backBtn.click(); }
+    else if (e.code === 'ArrowRight') { e.preventDefault(); fwdBtn.click(); }
+  });
+
+  // Cross-chapter search
+  function highlightQuery(text, q) {
+    const safe = escapeHtml(text);
+    const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    return safe.replace(re, '<mark>$1</mark>');
+  }
+
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim();
+    if (q.length < 2) {
+      searchResults.hidden = true;
+      searchResults.innerHTML = '';
+      return;
+    }
+    const ql = q.toLowerCase();
+    const hits = [];
+    chapters.forEach(ch => {
+      ch.sections.forEach(sec => {
+        sec.blocks.forEach(blk => {
+          if (blk.text.toLowerCase().includes(ql)) {
+            const idx = blk.text.toLowerCase().indexOf(ql);
+            const start = Math.max(0, idx - 45);
+            const snippet = (start > 0 ? '…' : '') + blk.text.slice(start, idx + q.length + 75) + (idx + q.length + 75 < blk.text.length ? '…' : '');
+            hits.push({ chId: ch.id, chNum: ch.number, blockId: blk.id, secTitle: sec.title, snippet });
+          }
+        });
+      });
+    });
+    searchResults.hidden = false;
+    if (!hits.length) {
+      searchResults.innerHTML = `<div class="sr-panel"><div class="sr-head"><span>„${escapeHtml(q)}“ — ვერაფერი მოიძებნა</span><button class="btn" id="srClose" type="button">დახურვა</button></div></div>`;
+    } else {
+      searchResults.innerHTML = `<div class="sr-panel"><div class="sr-head"><span>ნაპოვნია ${hits.length} დამთხვევა „${escapeHtml(q)}“-ზე</span><button class="btn" id="srClose" type="button">დახურვა</button></div>${hits.slice(0, 12).map(h => `<div class="sr-item" data-ch="${h.chId}" data-bid="${h.blockId}"><span class="sr-ch">ლექცია ${h.chNum} · ${escapeHtml(h.secTitle)}</span><div>${highlightQuery(h.snippet, q)}</div></div>`).join('')}</div>`;
+      searchResults.querySelectorAll('.sr-item').forEach(el => {
+        el.addEventListener('click', () => {
+          const cid = el.dataset.ch;
+          const bid = el.dataset.bid;
+          if (cid !== currentId) switchChapter(cid);
+          setTimeout(() => {
+            const target = document.getElementById('block-' + bid);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              highlightBlock(bid, -1, false);
+            }
+          }, 80);
+        });
+      });
+    }
+    document.getElementById('srClose')?.addEventListener('click', () => { searchResults.hidden = true; searchInput.value = ''; });
+  });
+
+  renderTabs();
+  renderChapter();
+})();
 </script>
 </body>
 </html>
